@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lobos Island FC | Esto no es fútbol. Es Canarias.</title>
+  <meta name="description" content="Camisetas inspiradas en Canarias. Lobos Island FC: fútbol, calle y orgullo isleño." />
+
+  <style>
+    :root {
+      --black: #080808;
+      --white: #ffffff;
+      --soft-white: #f4f4f4;
+      --grey: #9b9b9b;
+      --green: #138a43;
+      --pink: #e91e73;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.4;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      padding: 18px 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.75), rgba(0,0,0,0));
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-weight: 900;
+      letter-spacing: -1px;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      opacity: .85;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(90deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.08) 42%, rgba(0,0,0,.75) 100%), url("assets/hero.jpeg");
+      background-size: cover;
+      background-position: center top;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.05) 45%, rgba(0,0,0,.5) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(100% - 32px, var(--max-width));
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding-top: 46px;
+      padding-left: clamp(58%, 62vw, 720px);
+    }
+
+    .hero-content h1 {
+      font-size: clamp(44px, 5.2vw, 74px);
+      line-height: .92;
+      letter-spacing: -3px;
+      max-width: 390px;
+      margin-bottom: 12px;
+    }
+
+    .hero-content p {
+      font-size: clamp(17px, 1.4vw, 22px);
+      color: var(--soft-white);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .hero-text {
+      width: min(440px, 100%);
+      padding-top: 80px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 96px);
+      line-height: .88;
+      letter-spacing: -4px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: clamp(18px, 2vw, 24px);
+      color: var(--soft-white);
+      margin-bottom: 26px;
+      font-weight: 700;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--black);
+      font-weight: 900;
+      font-size: 14px;
+      transition: transform .2s ease, opacity .2s ease;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: .92;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.35);
+    }
+
+    /* INTRO */
+    .intro {
+      padding: 86px 0 44px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--grey);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: .95;
+      letter-spacing: -2px;
+    }
+
+    .intro p {
+      color: #cfcfcf;
+      font-size: 18px;
+      max-width: 520px;
+    }
+
+    /* PRODUCTS */
+    .products {
+      padding: 40px 0 96px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: #151515;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      transition: transform .22s ease, border-color .22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .product-image {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #222;
+    }
+
+    .product-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.04);
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product-info h3 {
+      font-size: 22px;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: #c6c6c6;
+      font-size: 14px;
+      min-height: 40px;
+      margin-bottom: 18px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .small-link {
+      font-size: 13px;
+      font-weight: 900;
+      opacity: .85;
+    }
+
+    .small-link:hover {
+      opacity: 1;
+    }
+
+    /* BRAND BLOCK */
+    .brand-block {
+      padding: 92px 0;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .brand-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .brand-copy h2 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .9;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .brand-copy p {
+      color: #303030;
+      font-size: 18px;
+      max-width: 500px;
+      margin-bottom: 26px;
+    }
+
+    .brand-image {
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+
+    .brand-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* CTA */
+    .final-cta {
+      padding: 92px 0;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: .9;
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    .final-cta p {
+      color: #cfcfcf;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .footer {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 28px 0;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .intro-grid,
+      .brand-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* HERO MOBILE */
+      .hero::before {
+        background-image: linear-gradient(to bottom, rgba(0,0,0,.12) 0%, rgba(0,0,0,.24) 45%, rgba(0,0,0,.82) 100%), url("assets/hero.jpeg");
+        background-size: cover;
+        background-position: 58% 18%;
+      }
+
+      .hero-overlay {
+        background: linear-gradient(to bottom, rgba(0,0,0,.05) 0%, rgba(0,0,0,.20) 45%, rgba(0,0,0,.88) 100%);
+      }
+
+      .hero-content {
+        width: 100%;
+        min-height: 100vh;
+        padding: 0 20px 46px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+      }
+
+      .hero-content h1 {
+        font-size: 42px;
+        line-height: .95;
+        letter-spacing: -2px;
+        max-width: 280px;
+        margin-bottom: 10px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-links {
+        display: none;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .header {
+        padding: 18px 0;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro {
+        padding-top: 64px;
+      }
+
+      .hero-content h1 {
+        font-size: 46px;
+      }
+    }
+  
+
+    /* FIX FINAL HERO MOBILE */
+    @media (max-width: 620px) {
+      .hero::before {
+        background-position: 58% 18% !important;
+      }
+
+      .hero-content {
+        padding: 0 20px 54px !important;
+        justify-content: flex-end !important;
+        align-items: flex-start !important;
+      }
+
+      .hero-content h1 {
+        font-size: 42px !important;
+        line-height: .95 !important;
+        max-width: 280px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .hero-content p {
+        font-size: 16px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="#top">LOBOS ISLAND FC</a>
+      <nav class="nav-links">
+        <a href="#catalogo">Colección</a>
+        <a href="#marca">La marca</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <h1>Esto no es fútbol.</h1>
+        <p>Es Canarias.</p>
+      </div>
+    </section>
+
+    <section class="intro" id="catalogo">
+      <div class="container intro-grid">
+        <div>
+          <div class="eyebrow">Colección Lobos Island FC</div>
+          <h2 class="section-title">Camisetas con acento canario.</h2>
+        </div>
+        <p>
+          Diseños inspirados en la calle, el fútbol de barrio, la playa, la verbena y ese orgullo raro que solo entiende quien ha vivido Canarias de verdad.
+        </p>
+      </div>
+    </section>
+
+    <section class="products">
+      <div class="container">
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="brand-block" id="marca">
+      <div class="container brand-grid">
+        <div class="brand-copy">
+          <div class="eyebrow">Lobos Island FC</div>
+          <h2>No vestimos equipos. Vestimos historias.</h2>
+          <p>
+            Una camiseta puede parecer fútbol, pero aquí hay más: isla, códigos locales, humor, verano, asfalto, costa y memoria.
+          </p>
+          <a class="button secondary" href="#catalogo">Volver a la colección</a>
+        </div>
+        <div class="brand-image">
+          <img src="assets/rail-munchitos.jpeg" alt="Camisetas Lobos Island FC colgadas en un campo de fútbol" />
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>¿Cuál te llevas?</h2>
+        <p>Compra por Instagram o escríbenos directamente.</p>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>© 2026 Lobos Island FC</span>
+      <span>Fuerteventura · Canarias</span>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        name: "Clipper Black",
+        description: "La más agresiva. La que no pasa desapercibida.",
+        price: "€39",
+        image: "assets/clipper-negra.jpeg",
+        alt: "Camiseta negra Clipper Lobos Island FC"
+      },
+      {
+        name: "Clipper White",
+        description: "Minimalismo blanco, diagonal rosa y espíritu de grada.",
+        price: "€39",
+        image: "assets/clipper-blanca.jpeg",
+        alt: "Camiseta blanca Clipper Lobos Island FC"
+      },
+      {
+        name: "Dorada Edition",
+        description: "Canarias en el pecho. Bar, calle y domingo de fútbol.",
+        price: "€39",
+        image: "assets/dorada.jpeg",
+        alt: "Camiseta negra Dorada Lobos Island FC"
+      },
+      {
+        name: "Munchitos Edition",
+        description: "La más inesperada. La que sonríe antes de venderse.",
+        price: "€39",
+        image: "assets/munchitos.jpeg",
+        alt: "Camiseta blanca Munchitos Lobos Island FC"
+      }
+    ];
+
+    const productGrid = document.querySelector("#productGrid");
+
+    productGrid.innerHTML = products.map(product => {
+      const subject = encodeURIComponent("PEDIDO CAMISETA");
+      const body = encodeURIComponent(`ESTOY INTERESADO EN (Cantidad) CAMISETA/S CON EL DISEÑO ${product.name} Y DE TALLA (S/M/L/XL)`);
+      const mailto = `mailto:lobosislandfc@gmail.com?subject=${subject}&body=${body}`;
+
+      return `
+      <article class="product-card">
+        <a href="${mailto}">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.alt}" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <div class="product-footer">
+              <span class="price">${product.price}</span>
+              <span class="small-link">PIDE LA TUYA →</span>
+            </div>
+          </div>
+        </a>
+      </article>
+    `;
+    }).join("");
+  </script>
+</body>
+</html>
