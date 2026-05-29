@@ -180,7 +180,16 @@ if (!product) {
     .then(csv => {
       const rows = csv.trim().split(/\r?\n/).map(row => row.split(","));
 const headers = rows[0].map(h => h.trim());
-const colIndex = headers.indexOf(product.stockName);
+function cleanText(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
+const cleanHeaders = headers.map(cleanText);
+const colIndex = cleanHeaders.indexOf(cleanText(product.stockName));
 
 console.log("PRODUCTO:", product.stockName);
 console.log("HEADERS:", headers);
