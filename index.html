@@ -616,34 +616,31 @@ const products = [
   }
 ];
 
-    const productGrid = document.querySelector("#productGrid");
+const productGrid = document.querySelector("#productGrid");
 
 productGrid.innerHTML = products.map(product => {
-
   const productUrl = `producto.html?id=${product.id}`;
 
   return `
-  <article class="product-card">
-    <a href="${productUrl}">
+    <article class="product-card">
+      <a href="${productUrl}">
+        <div class="product-image">
+          <img src="${product.image}" alt="${product.alt}" loading="lazy" />
+        </div>
 
-      return `
-      <article class="product-card">
-        <a href="${mailto}">
-          <div class="product-image">
-            <img src="${product.image}" alt="${product.alt}" loading="lazy" />
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+
+          <div class="product-footer">
+            <span class="price">${product.price}</span>
+            <span class="small-link">VER STOCK →</span>
           </div>
-          <div class="product-info">
-            <h3>${product.name}</h3>
-            <p>${product.description}</p>
-            <div class="product-footer">
-              <span class="price">${product.price}</span>
-              <span class="small-link">PIDE LA TUYA →</span>
-            </div>
-          </div>
-        </a>
-      </article>
-    `;
-    }).join("");
+        </div>
+      </a>
+    </article>
+  `;
+}).join("");
   </script>
 </body>
 </html>
