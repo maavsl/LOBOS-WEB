@@ -549,71 +549,82 @@
   </footer>
 
   <script>
-    const products = [
-      {
-        name: "Clipper Black",
-        description: "La más agresiva. La que no pasa desapercibida.",
-        price: "€25",
-        image: "assets/clipper-negra.jpeg",
-        alt: "Camiseta negra Clipper Lobos Island FC"
-      },
-      {
-        name: "Clipper White",
-        description: "Minimalismo blanco, diagonal rosa y espíritu de grada.",
-        price: "€39",
-        image: "assets/clipper-blanca.jpeg",
-        alt: "Camiseta blanca Clipper Lobos Island FC"
-      },
-      {
-        name: "Dorada Edition",
-        description: "Canarias en el pecho. Bar, calle y domingo de fútbol.",
-        price: "€25",
-        image: "assets/dorada.jpeg",
-        alt: "Camiseta negra Dorada Lobos Island FC"
-      },
-      {
-        name: "Munchitos Edition",
-        description: "La más inesperada. La que sonríe antes de venderse.",
-        price: "€25",
-        image: "assets/munchitos.jpeg",
-        alt: "Camiseta blanca Munchitos Lobos Island FC"
-      },
-      {
-  name: "Tropical Edition",
-  description: "La más veraniega. Verde, blanca y con sabor a terraza.",
-  price: "€25",
-  image: "assets/tropic.png",
-  alt: "Camiseta Tropical Lobos Island FC"
-},
-{
-  name: "Canarias Edition",
-  description: "Islas Canarias. Latitud de vida.",
-  price: "€25",
-  image: "assets/canarias.png",
-  alt: "Camiseta Canarias Lobos Island FC"
-},
-{
-  name: "Aguas de Teror",
-  description: "Inspirada en una de las marcas más icónicas de Canarias.",
-  price: "€25",
-  image: "assets/aguas-teror.jpg",
-  alt: "Camiseta Aguas de Teror Lobos Island FC"
-},
-{
-  name: "La Piña Edition",
-  description: "Verde, blanca y con sabor a clásico canario.",
-  price: "€25",
-  image: "assets/pina.png",
-  alt: "Camiseta La Piña Lobos Island FC"
-}
-    ];
+const products = [
+  {
+    id: "clipper-black",
+    name: "Clipper Black",
+    description: "La más agresiva. La que no pasa desapercibida.",
+    price: "€25",
+    image: "assets/clipper-negra.jpeg",
+    alt: "Camiseta negra Clipper Lobos Island FC"
+  },
+  {
+    id: "clipper-white",
+    name: "Clipper White",
+    description: "Minimalismo blanco, diagonal rosa y espíritu de grada.",
+    price: "€25",
+    image: "assets/clipper-blanca.jpeg",
+    alt: "Camiseta blanca Clipper Lobos Island FC"
+  },
+  {
+    id: "dorada",
+    name: "Dorada Edition",
+    description: "Canarias en el pecho. Bar, calle y domingo de fútbol.",
+    price: "€25",
+    image: "assets/dorada.jpeg",
+    alt: "Camiseta negra Dorada Lobos Island FC"
+  },
+  {
+    id: "munchitos",
+    name: "Munchitos Edition",
+    description: "La más inesperada. La que sonríe antes de venderse.",
+    price: "€25",
+    image: "assets/munchitos.jpeg",
+    alt: "Camiseta blanca Munchitos Lobos Island FC"
+  },
+  {
+    id: "tropical",
+    name: "Tropical Edition",
+    description: "La más veraniega. Verde, blanca y con sabor a terraza.",
+    price: "€25",
+    image: "assets/tropic.png",
+    alt: "Camiseta Tropical Lobos Island FC"
+  },
+  {
+    id: "canarias",
+    name: "Canarias Edition",
+    description: "Islas Canarias. Latitud de vida.",
+    price: "€25",
+    image: "assets/canarias.png",
+    alt: "Camiseta Canarias Lobos Island FC"
+  },
+  {
+    id: "aguas",
+    name: "Aguas de Teror",
+    description: "Inspirada en una de las marcas más icónicas de Canarias.",
+    price: "€25",
+    image: "assets/aguas-teror.jpg",
+    alt: "Camiseta Aguas de Teror Lobos Island FC"
+  },
+  {
+    id: "pina",
+    name: "La Piña Edition",
+    description: "Verde, blanca y con sabor a clásico canario.",
+    price: "€25",
+    image: "assets/pina.png",
+    alt: "Camiseta La Piña Lobos Island FC"
+  }
+];
 
     const productGrid = document.querySelector("#productGrid");
 
-    productGrid.innerHTML = products.map(product => {
-      const subject = encodeURIComponent("PEDIDO CAMISETA");
-      const body = encodeURIComponent(`ESTOY INTERESADO EN (Cantidad) CAMISETA/S CON EL DISEÑO ${product.name} Y DE TALLA (S/M/L/XL)`);
-      const mailto = `mailto:lobosislandfc@gmail.com?subject=${subject}&body=${body}`;
+productGrid.innerHTML = products.map(product => {
+
+  const productUrl = `producto.html?id=${product.id}`;
+
+  return `
+  <article class="product-card">
+    <a href="${productUrl}">
 
       return `
       <article class="product-card">
