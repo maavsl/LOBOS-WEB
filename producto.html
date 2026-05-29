@@ -155,7 +155,7 @@ const products = {
     image: "assets/aguas-teror.jpg"
   },
   "pina": {
-    stockName: "Piña",
+    stockName: "Pina",
     name: "La Piña Edition",
     description: "Verde, blanca y con sabor a clásico canario.",
     image: "assets/pina.png"
@@ -179,13 +179,17 @@ if (!product) {
     .then(res => res.text())
     .then(csv => {
       const rows = csv.trim().split(/\r?\n/).map(row => row.split(","));
-      const headers = rows[0].map(h => h.trim());
-      const colIndex = headers.indexOf(product.stockName);
+const headers = rows[0].map(h => h.trim());
+const colIndex = headers.indexOf(product.stockName);
 
-      if (colIndex === -1) {
-        document.getElementById("stockBox").innerHTML = "Stock no encontrado.";
-        return;
-      }
+console.log("PRODUCTO:", product.stockName);
+console.log("HEADERS:", headers);
+console.log("COL:", colIndex);
+
+if (colIndex === -1) {
+  document.getElementById("stockBox").innerHTML = "Stock no encontrado.";
+  return;
+}
 
       let html = "";
 
